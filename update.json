@@ -1,8 +1,8 @@
 {
-	"version": "1.7.2",
+	"version": "1.7.3",
 	"shell": 2,
-	"file": "core/livedrop-core-1.7.2.asar",
-	"sha256": "a7412fa6b2ccd4a743e242193064986edb95c023bedf39c354d0fe1003823ccb",
-	"size": 9030345,
-	"notes": "App dock without the bar, a gap setting for its icons, and a corner handle to resize any widget."
+	"file": "core/livedrop-core-1.7.3.asar",
+	"sha256": "8157cce4be55663ce0b545f552f312993756619fc5b1ba56bf47fe60bf697aa5",
+	"size": 9032814,
+	"notes": "The app dock now stays in the middle of the screen, and the macOS menu bar gets a plain strip behind it."
 }
