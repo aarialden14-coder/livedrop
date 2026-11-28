@@ -1,8 +1,8 @@
 {
-	"version": "1.7.0",
+	"version": "1.7.1",
 	"shell": 2,
-	"file": "core/livedrop-core-1.7.0.asar",
-	"sha256": "38c75ba6724f39d85996da2d326c3b443908672192d58d21b0109ca122a8a2ce",
-	"size": 9020304,
-	"notes": "Wallpaper library, Lock Screen video (macOS 26, experimental) and an 18+ filter."
+	"file": "core/livedrop-core-1.7.1.asar",
+	"sha256": "8d21891702db9f9a5dd945b20a90ffded0b304a169a770f4e5605b3e4504a9c2",
+	"size": 9028638,
+	"notes": "App dock: a centred row of apps on a frosted bar, right on your wallpaper."
 }
