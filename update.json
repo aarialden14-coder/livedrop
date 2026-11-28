@@ -1,8 +1,8 @@
 {
-	"version": "1.7.3",
+	"version": "1.7.4",
 	"shell": 2,
-	"file": "core/livedrop-core-1.7.3.asar",
-	"sha256": "8157cce4be55663ce0b545f552f312993756619fc5b1ba56bf47fe60bf697aa5",
-	"size": 9032814,
-	"notes": "The app dock now stays in the middle of the screen, and the macOS menu bar gets a plain strip behind it."
+	"file": "core/livedrop-core-1.7.4.asar",
+	"sha256": "9ec8d1f8d1fbcde09231e210722b7294435b0a9829892865b51edbd589010194",
+	"size": 9032816,
+	"notes": "LiveDrop leaves the menu bar and Dock as soon as its window is closed. The menu bar strip from 1.7.3 is gone."
 }
