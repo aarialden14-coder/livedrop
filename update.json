@@ -1,8 +1,8 @@
 {
-	"version": "1.5.1",
+	"version": "1.5.2",
 	"shell": 2,
-	"file": "core/livedrop-core-1.5.1.asar",
-	"sha256": "4575021513d9afdc7af7c1c1b8d18b98c890eccd3ecf889a605c56510a15207a",
-	"size": 430274,
+	"file": "core/livedrop-core-1.5.2.asar",
+	"sha256": "2f759ead07d79fbc216d88192dd2c7bb10d7f33e72336499dbc8d75234defc08",
+	"size": 430542,
 	"notes": "Fixes updates that would not stick on some Macs"
 }
