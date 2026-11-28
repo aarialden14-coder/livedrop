@@ -1,8 +1,8 @@
 {
-	"version": "1.7.1",
+	"version": "1.7.2",
 	"shell": 2,
-	"file": "core/livedrop-core-1.7.1.asar",
-	"sha256": "8d21891702db9f9a5dd945b20a90ffded0b304a169a770f4e5605b3e4504a9c2",
-	"size": 9028638,
-	"notes": "App dock: a centred row of apps on a frosted bar, right on your wallpaper."
+	"file": "core/livedrop-core-1.7.2.asar",
+	"sha256": "a7412fa6b2ccd4a743e242193064986edb95c023bedf39c354d0fe1003823ccb",
+	"size": 9030345,
+	"notes": "App dock without the bar, a gap setting for its icons, and a corner handle to resize any widget."
 }
