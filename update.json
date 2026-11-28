@@ -1,8 +1,8 @@
 {
-	"version": "1.4.0",
+	"version": "1.5.0",
 	"shell": 2,
-	"file": "core/livedrop-core-1.4.0.asar",
-	"sha256": "cf45022133fc6728dc3a0832cf8e8f10ef98e0b5b22a08235fe6a464918a35d4",
-	"size": 379554,
-	"notes": "Widgets you can add, drag and style"
+	"file": "core/livedrop-core-1.5.0.asar",
+	"sha256": "62e113dd30bd650d97b18abbebcce0fe7f9427ebfba8f08385adeee5bb4caf97",
+	"size": 428743,
+	"notes": "Tabs, music player, visualizer and app shortcut widgets"
 }
