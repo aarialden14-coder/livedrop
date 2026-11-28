@@ -1,8 +1,8 @@
 {
-	"version": "1.3.0",
+	"version": "1.4.0",
 	"shell": 2,
-	"file": "core/livedrop-core-1.3.0.asar",
-	"sha256": "c71a9eb3350f6f4c2894ca8dac780d1ca38f0ead4de1a0df4cb5985e7155e9dd",
-	"size": 344787,
-	"notes": "Day and time widget"
+	"file": "core/livedrop-core-1.4.0.asar",
+	"sha256": "cf45022133fc6728dc3a0832cf8e8f10ef98e0b5b22a08235fe6a464918a35d4",
+	"size": 379554,
+	"notes": "Widgets you can add, drag and style"
 }
