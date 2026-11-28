@@ -1,0 +1,65 @@
+{
+	"version": 1,
+	"items": [
+		{
+			"id": "contours",
+			"name": "Contours",
+			"kind": "scene",
+			"file": "library/contours.html",
+			"sha256": "86ded450c4329eb21d204bff45b8d7b29b5f115b3c00f560e61186088aa7251f",
+			"size": 4264,
+			"thumb": "library/contours.jpg",
+			"thumbSha256": "dd362852b95c1229796f5f5c86fd41da76b7fc565c513a8241ed13bcd3e0b230"
+		},
+		{
+			"id": "lava",
+			"name": "Lava Glow",
+			"kind": "scene",
+			"file": "library/lava.html",
+			"sha256": "fc5afd620e4f079e9bbd970ca94de45f1758cf14b6bdb6f7ce46755a32cd1e40",
+			"size": 4060,
+			"thumb": "library/lava.jpg",
+			"thumbSha256": "f0228c86b9c64a0ecce68496bd8647dc5041496e1844b4a44dc9fefb2592bc74"
+		},
+		{
+			"id": "neonrain",
+			"name": "Neon Rain",
+			"kind": "scene",
+			"file": "library/neonrain.html",
+			"sha256": "0cf1654f195f768734374f7c900c725d153480e087f7fc478c06438eee9b1542",
+			"size": 4866,
+			"thumb": "library/neonrain.jpg",
+			"thumbSha256": "f50bc344e2aaec7da334050903be786b37341a0ec258fe1d7a2d450a59f1bd63"
+		},
+		{
+			"id": "ocean",
+			"name": "Deep Blue",
+			"kind": "scene",
+			"file": "library/ocean.html",
+			"sha256": "a426e4f187cf8ad79697fe4d35fcc9886a874a9be97c1f777f53d3c52383fecb",
+			"size": 4603,
+			"thumb": "library/ocean.jpg",
+			"thumbSha256": "f6949c976c0e80205d5bcb5eaaf24ee26910c9b14322cec02bd422715d625e62"
+		},
+		{
+			"id": "sakura",
+			"name": "Sakura Drift",
+			"kind": "scene",
+			"file": "library/sakura.html",
+			"sha256": "fb418adab1ac59d395d1dd496ab48037933f9a3aa225c8f33c1301c31db182e0",
+			"size": 5020,
+			"thumb": "library/sakura.jpg",
+			"thumbSha256": "c21a1d48cf3e44b609375aaa77f6daacd819de847d0e6fe0b28d5b2de37cc46c"
+		},
+		{
+			"id": "starfall",
+			"name": "Starfall",
+			"kind": "scene",
+			"file": "library/starfall.html",
+			"sha256": "96cc1ccf13a041c42e12fc242a9066674b22afcb6160fcc137384a25f5bea79c",
+			"size": 5374,
+			"thumb": "library/starfall.jpg",
+			"thumbSha256": "df21d4b38d93716a4572e2798b2c27b12409449f9ecaa4afe9f541625143ed91"
+		}
+	]
+}

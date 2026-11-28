@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sakura Drift</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+// Sakura Drift — a wallpaper from the LiveDrop library. Original work made for LiveDrop.
+// LiveDrop tells the page where the mouse is and when to pause through window messages.
+const S = { w: 0, h: 0, dpr: 1, t: Number(new URLSearchParams(location.search).get('t')) || 0, dt: 0, paused: false, cursor: { x: 0.5, y: 0.5, down: false, active: false } };
+const canvas = document.getElementById('c');
+function fit(scale) {
+	const d = Math.min(devicePixelRatio || 1, 1.5) * (scale || 1);
+	const w = Math.max(2, Math.round(innerWidth * d)), h = Math.max(2, Math.round(innerHeight * d));
+	if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+	S.w = w; S.h = h; S.dpr = d;
+}
+addEventListener('message', (e) => {
+	const m = e.data;
+	if (!m || typeof m !== 'object') return;
+	if (m.ld === 'cursor') { S.cursor.x = m.x; S.cursor.y = m.y; S.cursor.down = !!m.down; S.cursor.active = true; }
+	else if (m.ld === 'pause') S.paused = !!m.paused;
+});
+addEventListener('pointermove', (e) => { S.cursor.x = e.clientX / innerWidth; S.cursor.y = e.clientY / innerHeight; S.cursor.active = true; });
+function run(frame, scale) {
+	let last = performance.now();
+	fit(scale);
+	addEventListener('resize', () => fit(scale));
+	(function tick(now) {
+		requestAnimationFrame(tick);
+		const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+		last = now;
+		if (S.paused || document.hidden) return;
+		S.dt = dt; S.t += dt;
+		frame();
+	})(last);
+}
+function scene2d(setup, scale) {
+	const ctx = canvas.getContext('2d');
+	fit(scale);
+	const frame = setup(ctx);
+	run(() => frame(), scale);
+}
+function sceneGL(frag, scale) {
+	const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+	if (!gl) { document.body.style.background = '#0b0b12'; return; }
+	gl.getExtension('OES_standard_derivatives');
+	const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+	const p = gl.createProgram();
+	gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+	gl.attachShader(p, sh(gl.FRAGMENT_SHADER, '#extension GL_OES_standard_derivatives : enable\nprecision highp float;uniform vec2 u_res;uniform float u_time;uniform vec2 u_mouse;\n' + frag));
+	gl.linkProgram(p); gl.useProgram(p);
+	gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+	const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+	const uR = gl.getUniformLocation(p, 'u_res'), uT = gl.getUniformLocation(p, 'u_time'), uM = gl.getUniformLocation(p, 'u_mouse');
+	let mx = 0.5, my = 0.5;
+	run(() => {
+		mx += (S.cursor.x - mx) * 0.06; my += (S.cursor.y - my) * 0.06;
+		gl.viewport(0, 0, S.w, S.h);
+		gl.uniform2f(uR, S.w, S.h); gl.uniform1f(uT, S.t); gl.uniform2f(uM, mx, 1 - my);
+		gl.drawArrays(gl.TRIANGLES, 0, 3);
+	}, scale);
+}
+const R = (a, b) => a + Math.random() * (b - a);
+scene2d((ctx) => {
+	const petals = Array.from({ length: 150 }, () => ({ x: Math.random(), y: Math.random(), z: R(0.35, 1), a: R(0, 6.28), va: R(-1.6, 1.6), ph: R(0, 6.28), hue: R(330, 352) }));
+	let wind = 0;
+	return () => {
+		const { w, h, t, dt, dpr } = S;
+		const g = ctx.createLinearGradient(0, 0, w * 0.3, h);
+		g.addColorStop(0, '#2a1240'); g.addColorStop(0.55, '#7a2f6a'); g.addColorStop(1, '#f08a9c');
+		ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+		const sun = ctx.createRadialGradient(w * 0.72, h * 0.78, 0, w * 0.72, h * 0.78, h * 0.7);
+		sun.addColorStop(0, 'rgba(255,214,190,0.55)'); sun.addColorStop(1, 'rgba(255,214,190,0)');
+		ctx.fillStyle = sun; ctx.fillRect(0, 0, w, h);
+		wind += ((S.cursor.active ? (S.cursor.x - 0.5) * 0.5 : 0.08) - wind) * 0.02;
+		for (const p of petals) {
+			p.y += dt * (0.035 + 0.06 * p.z);
+			p.x += dt * (wind * p.z + 0.03 * Math.sin(t * 0.9 + p.ph));
+			p.a += p.va * dt;
+			if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+			p.x = (p.x + 1) % 1;
+			const size = (5 + 11 * p.z) * dpr, flip = Math.cos(t * 1.7 + p.ph);
+			ctx.save();
+			ctx.translate(p.x * w, p.y * h); ctx.rotate(p.a); ctx.scale(1, 0.35 + 0.65 * Math.abs(flip));
+			ctx.globalAlpha = 0.45 + 0.5 * p.z;
+			ctx.fillStyle = 'hsl(' + p.hue + ',90%,' + (78 + 10 * flip) + '%)';
+			ctx.beginPath();
+			ctx.moveTo(0, -size); ctx.bezierCurveTo(size * 0.9, -size * 0.6, size * 0.7, size * 0.7, 0, size); ctx.bezierCurveTo(-size * 0.7, size * 0.7, -size * 0.9, -size * 0.6, 0, -size);
+			ctx.fill();
+			ctx.restore();
+		}
+		ctx.globalAlpha = 1;
+	};
+});
+
+</script>
+</body>
+</html>

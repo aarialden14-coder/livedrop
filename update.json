@@ -1,8 +1,8 @@
 {
-	"version": "1.6.1",
+	"version": "1.7.0",
 	"shell": 2,
-	"file": "core/livedrop-core-1.6.1.asar",
-	"sha256": "c6f4b38c3563da71a7a8dc663d6fd13eec55f6dc523e6ef40506530f779dabe1",
-	"size": 407848,
-	"notes": "An Update button at the top of the window: one press checks, downloads and restarts."
+	"file": "core/livedrop-core-1.7.0.asar",
+	"sha256": "38c75ba6724f39d85996da2d326c3b443908672192d58d21b0109ca122a8a2ce",
+	"size": 9020304,
+	"notes": "Wallpaper library, Lock Screen video (macOS 26, experimental) and an 18+ filter."
 }
