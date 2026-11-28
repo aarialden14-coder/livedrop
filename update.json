@@ -1,8 +1,8 @@
 {
-	"version": "1.6.0",
+	"version": "1.6.1",
 	"shell": 2,
-	"file": "core/livedrop-core-1.6.0.asar",
-	"sha256": "9fac19a22afbf9e0a2719e90d470c9255d39f30b1beca7847a07b136bb80a15e",
-	"size": 405852,
-	"notes": "Snap to grid for widgets. The music player and its bars widget are removed."
+	"file": "core/livedrop-core-1.6.1.asar",
+	"sha256": "c6f4b38c3563da71a7a8dc663d6fd13eec55f6dc523e6ef40506530f779dabe1",
+	"size": 407848,
+	"notes": "An Update button at the top of the window: one press checks, downloads and restarts."
 }
