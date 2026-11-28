@@ -1,8 +1,8 @@
 {
-	"version": "1.5.2",
+	"version": "1.6.0",
 	"shell": 2,
-	"file": "core/livedrop-core-1.5.2.asar",
-	"sha256": "2f759ead07d79fbc216d88192dd2c7bb10d7f33e72336499dbc8d75234defc08",
-	"size": 430542,
-	"notes": "Fixes updates that would not stick on some Macs"
+	"file": "core/livedrop-core-1.6.0.asar",
+	"sha256": "9fac19a22afbf9e0a2719e90d470c9255d39f30b1beca7847a07b136bb80a15e",
+	"size": 405852,
+	"notes": "Snap to grid for widgets. The music player and its bars widget are removed."
 }
